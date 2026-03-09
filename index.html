@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementally: Os Guardiões dos Ciclos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎮 Elementally: Os Guardiões dos Ciclos</h1>
+            <p class="subtitle">Um jogo educativo sobre os ciclos do oxigênio e da água</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('game')">🎮 Jogar</button>
+                <button class="tab-button" onclick="switchTab('rules')">📖 Regras e Explicação</button>
+            </div>
+
+            <!-- Game Tab -->
+            <div id="game" class="tab-content active">
+                <!-- Phase Status -->
+                <div class="phase-status">
+                    <h2 id="phaseTitle">Fase 1 - Equilíbrio: 35%</h2>
+                    <p id="phaseDescription">🏜️ Você está no Deserto. Restaure o fluxo de água!</p>
+                    <button class="btn-primary" id="advanceBtn" onclick="advancePhase()" style="display:none;">✓ Avançar para Próxima Fase</button>
+                </div>
+
+                <!-- Game Status -->
+                <div class="grid grid-2">
+                    <!-- Player Info -->
+                    <div class="card">
+                        <div class="card-header">👤 Guardião Elemental</div>
+                        <div class="stat-row">
+                            <span class="stat-label">Nível:</span>
+                            <span class="stat-value" id="playerLevel">1</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Pontos:</span>
+                            <span class="stat-value" id="playerScore">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Fase:</span>
+                            <span class="stat-value" id="playerPhase">1</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Bioma:</span>
+                            <span class="stat-value" id="playerBiome">Deserto</span>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Balance -->
+                    <div class="card">
+                        <div class="card-header">⚖️ Equilíbrio Ambiental</div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Saúde Geral</span>
+                                <span id="balanceValue">35%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="balanceFill" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div class="status-box" id="balanceStatus">
+                            ◑ Equilíbrio Moderado
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Water and Oxygen Cycles -->
+                <div class="grid grid-2">
+                    <!-- Water Cycle -->
+                    <div class="card">
+                        <div class="card-header">💧 Ciclo da Água</div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Nível de Água</span>
+                                <span id="waterLevelValue">30%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="waterLevelFill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Pureza da Água</span>
+                                <span id="waterPurityValue">40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="waterPurityFill" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Estado:</span>
+                            <span class="stat-value" id="waterState">💧 Líquido</span>
+                        </div>
+                    </div>
+
+                    <!-- Oxygen Cycle -->
+                    <div class="card">
+                        <div class="card-header">🌿 Ciclo do Oxigênio</div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Oxigênio (O₂)</span>
+                                <span id="oxygenLevelValue">40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="oxygenLevelFill" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Dióxido de Carbono (CO₂)</span>
+                                <span id="co2LevelValue">60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill warning" id="co2LevelFill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">🌱 Plantas:</span>
+                            <span class="stat-value" id="plantCount">5</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">🦋 Criaturas:</span>
+                            <span class="stat-value" id="creatureCount">8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abilities -->
+                <div class="card">
+                    <div class="card-header">🎯 Habilidades Desbloqueadas</div>
+                    <div id="abilitiesContainer">
+                        <span class="badge">💧 Transformação de Água</span>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="card">
+                    <div class="card-header">🎮 Controles do Jogo</div>
+                    
+                    <!-- Mini Tabs for Controls -->
+                    <div class="mini-tabs">
+                        <button class="mini-tab active" onclick="switchMiniTab('water')">💧 Água</button>
+                        <button class="mini-tab" onclick="switchMiniTab('oxygen')">🌿 Oxigênio</button>
+                        <button class="mini-tab" onclick="switchMiniTab('chemistry')">⚗️ Química</button>
+                    </div>
+
+                    <!-- Water Controls -->
+                    <div id="water" class="mini-tab-content active">
+                        <div class="section">
+                            <div class="section-title">Transformação de Estados da Água</div>
+                            <div class="btn-group">
+                                <button class="btn-outline" onclick="changeWaterState('solid')">❄️ Sólido</button>
+                                <button class="btn-outline" onclick="changeWaterState('liquid')">💧 Líquido</button>
+                                <button class="btn-outline" onclick="changeWaterState('gas')">☁️ Gasoso</button>
+                            </div>
+                            <p style="font-size: 0.9em; color: #666;">Mude o estado da água para resolver quebra-cabeças e restaurar o ciclo hidrológico.</p>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Purificação de Água</div>
+                            <button class="btn-primary" onclick="purifyWater()">🔬 Purificar Água</button>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">Remove poluentes e aumenta a pureza da água. Requer água suficiente.</p>
+                        </div>
+                    </div>
+
+                    <!-- Oxygen Controls -->
+                    <div id="oxygen" class="mini-tab-content">
+                        <div class="section">
+                            <div class="section-title">Gerenciamento de Plantas</div>
+                            <button class="btn-primary" onclick="plantTree()">🌱 Plantar Árvore</button>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">Plantas produzem oxigênio via fotossíntese. Requer água.</p>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Gerenciamento de Criaturas</div>
+                            <div class="btn-group">
+                                <button class="btn-outline" onclick="addCreature()">➕ Adicionar</button>
+                                <button class="btn-outline" onclick="removeCreature()">➖ Remover</button>
+                            </div>
+                            <p style="font-size: 0.9em; color: #666;">Criaturas consomem O₂ e produzem CO₂. Mantenha o equilíbrio!</p>
+                        </div>
+                    </div>
+
+                    <!-- Chemistry Controls -->
+                    <div id="chemistry" class="mini-tab-content">
+                        <div class="section">
+                            <div class="section-title">Reações Químicas</div>
+                            <button class="btn-primary" onclick="performPhotosynthesis()" style="width: 100%; margin-bottom: 10px;">🌿 Fotossíntese</button>
+                            <div class="formula">6CO₂ + 6H₂O + Luz → C₆H₁₂O₆ + 6O₂</div>
+                        </div>
+
+                        <div class="section">
+                            <button class="btn-primary" onclick="performRespiration()" style="width: 100%; margin-bottom: 10px;">💨 Respiração Celular</button>
+                            <div class="formula">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energia</div>
+                        </div>
+
+                        <div class="section">
+                            <button class="btn-secondary" onclick="performDecomposition()" style="width: 100%; margin-bottom: 10px;">🍂 Decomposição</button>
+                            <p style="font-size: 0.9em; color: #666;">Quebra de matéria orgânica e liberação de CO₂</p>
+                        </div>
+
+                        <div class="section">
+                            <button class="btn-secondary" onclick="neutralizeAcidity()" style="width: 100%;">⚗️ Neutralizar Acidez</button>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">Reações ácido-base para restaurar o pH</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Info -->
+                <div class="card">
+                    <div class="card-header">📚 Conceitos Científicos</div>
+                    <div class="info-box">
+                        <h4>Ciclo da Água</h4>
+                        <p>O ciclo da água (ou ciclo hidrológico) é o processo natural que faz a água circular entre a atmosfera, a superfície e o subsolo da Terra. Envolve evaporação, condensação, precipitação e infiltração.</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Ciclo do Oxigênio</h4>
+                        <p>O ciclo do oxigênio envolve a liberação e o consumo de oxigênio pelos seres vivos. A fotossíntese produz oxigênio, enquanto a respiração celular o consome. O equilíbrio entre esses processos é essencial para a vida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rules Tab -->
+            <div id="rules" class="tab-content">
+                <div class="card">
+                    <div class="card-header">📖 Regras e Explicação do Jogo</div>
+                    
+                    <!-- Rules Mini Tabs -->
+                    <div class="mini-tabs">
+                        <button class="mini-tab active" onclick="switchRulesTab('overview')">Visão Geral</button>
+                        <button class="mini-tab" onclick="switchRulesTab('mechanics')">Mecânicas</button>
+                        <button class="mini-tab" onclick="switchRulesTab('chemistry')">Química</button>
+                        <button class="mini-tab" onclick="switchRulesTab('tips')">Dicas</button>
+                    </div>
+
+                    <!-- Overview -->
+                    <div id="overview" class="mini-tab-content active">
+                        <div class="section">
+                            <div class="section-title">🎮 O que é Elementally?</div>
+                            <p>Elementally: Os Guardiões dos Ciclos é um jogo educativo que ensina sobre os ciclos naturais da Terra através de mecânicas interativas. Você assume o papel de um Guardião Elemental cuja missão é restaurar o equilíbrio dos ciclos do oxigênio e da água em um mundo fantástico chamado Elementia.</p>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">🎯 Objetivo Principal</div>
+                            <p>Viaje por 4 biomas diferentes (Deserto, Floresta, Pântano e Coração de Elementia), complete desafios em cada um, e restaure o equilíbrio ambiental. Cada bioma tem objetivos específicos que você deve alcançar para avançar.</p>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">📊 Métricas Importantes</div>
+                            <div class="info-box">
+                                <p><strong>Equilíbrio Ambiental (0-100%):</strong> Métrica composta que reflete a saúde geral do ecossistema. Leve em conta água, oxigênio, CO₂ e biodiversidade.</p>
+                            </div>
+                            <div class="info-box">
+                                <p><strong>Nível do Jogador:</strong> Aumenta a cada 100 pontos conquistados. Desbloqueia novas habilidades e desafios.</p>
+                            </div>
+                            <div class="info-box">
+                                <p><strong>Pontos (Score):</strong> Ganhos ao completar ações e desafios. Use para rastrear seu progresso.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mechanics -->
+                    <div id="mechanics" class="mini-tab-content">
+                        <div class="section">
+                            <div class="section-title">💧 Ciclo da Água</div>
+                            <div class="info-box">
+                                <h4>❄️ Transformação para Sólido (Congelamento)</h4>
+                                <p>Congela a água líquida em gelo. Aumenta a pureza da água e permite atravessar rios.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>💧 Transformação para Líquido (Fusão/Condensação)</h4>
+                                <p>Transforma gelo em água ou vapor em água. Essencial para criar chuva e restaurar rios.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>☁️ Transformação para Gasoso (Evaporação)</h4>
+                                <p>Transforma água líquida em vapor. Aumenta a água na atmosfera e permite criar nuvens.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🔬 Purificação de Água</h4>
+                                <p>Remove poluentes da água usando filtração e reações químicas. Requer água suficiente.</p>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">🌿 Ciclo do Oxigênio</div>
+                            <div class="info-box">
+                                <h4>🌱 Plantar Árvore</h4>
+                                <p>Planta uma árvore que produzirá oxigênio através da fotossíntese. Consome água. Máximo 50 árvores.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🦋 Adicionar/Remover Criaturas</h4>
+                                <p>Criaturas consomem oxigênio e produzem CO₂. Mantenha o equilíbrio! Máximo 30 criaturas.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🌿 Fotossíntese</h4>
+                                <p>Acelera a produção de oxigênio pelas plantas. Consome CO₂ e água. Ganha 30 pontos.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>💨 Respiração Celular</h4>
+                                <p>Simula a respiração das criaturas. Consome oxigênio e produz CO₂. Ganha 10 pontos.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🍂 Decomposição</h4>
+                                <p>Decompõe plantas mortas, liberando CO₂ e nutrientes. Ocorre naturalmente com o tempo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chemistry -->
+                    <div id="chemistry" class="mini-tab-content">
+                        <div class="section">
+                            <div class="section-title">🔬 Conceitos de Química</div>
+                            <div class="info-box">
+                                <h4>Mudanças de Estado Físico</h4>
+                                <p>A água pode existir em três estados: sólido (gelo), líquido (água) e gasoso (vapor). Cada transformação requer ou libera energia.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>Fotossíntese</h4>
+                                <div class="formula">6CO₂ + 6H₂O + Luz → C₆H₁₂O₆ + 6O₂</div>
+                                <p>Plantas usam luz solar, água e dióxido de carbono para criar glicose (energia) e liberar oxigênio. Este é o processo mais importante para produzir oxigênio na atmosfera.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>Respiração Celular</h4>
+                                <div class="formula">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energia</div>
+                                <p>Organismos vivos usam oxigênio para quebrar glicose e liberar energia. Este processo produz CO₂ como subproduto.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>Decomposição</h4>
+                                <p>Decompositores quebram matéria orgânica morta, liberando carbono de volta à atmosfera como CO₂ e nutrientes para o solo.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>Reações Ácido-Base</h4>
+                                <p>Ácidos e bases podem ser neutralizados através de reações químicas. Um pH neutro (7) é ideal para a maioria dos ecossistemas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div id="tips" class="mini-tab-content">
+                        <div class="section">
+                            <div class="section-title">💡 Dicas e Estratégias</div>
+                            <div class="info-box">
+                                <h4>🏜️ Fase 1: Deserto</h4>
+                                <p>Foque em aumentar o nível de água. Use evaporação para criar nuvens, depois condense para criar chuva. Purifique a água poluída para ganhar mais pontos.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🌲 Fase 2: Floresta</h4>
+                                <p>Plante muitas árvores para aumentar a produção de oxigênio. Use fotossíntese para acelerar o processo. Mantenha o número de criaturas baixo para não consumir todo o oxigênio.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>🌿 Fase 3: Pântano</h4>
+                                <p>Use neutralização para reduzir a acidez. Mantenha um equilíbrio entre plantas e criaturas. Controle a decomposição para não aumentar muito o CO₂.</p>
+                            </div>
+                            <div class="info-box">
+                                <h4>💎 Fase 4: Coração de Elementia</h4>
+                                <p>Esta é a fase final. Use todas as habilidades aprendidas para alcançar 80% de equilíbrio ambiental. Balanceie todos os ciclos simultaneamente.</p>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">⚡ Estratégias Gerais</div>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>Monitore o equilíbrio ambiental constantemente</li>
+                                <li>Não deixe o oxigênio cair muito baixo ou subir muito alto</li>
+                                <li>Mantenha água suficiente para as plantas</li>
+                                <li>Use as habilidades desbloqueadas para otimizar os ciclos</li>
+                                <li>Ganhe pontos para desbloquear novas habilidades</li>
+                            </ul>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">⚠️ Avisos Importantes</div>
+                            <div class="status-box danger">
+                                <p>• Se o equilíbrio ambiental cair abaixo de 20%, o ecossistema entrará em colapso crítico.</p>
+                                <p>• Plantas precisam de água para crescer. Sem água, não há fotossíntese.</p>
+                                <p>• Criaturas consomem oxigênio continuamente. Muitas criaturas = pouco oxigênio.</p>
+                                <p>• Água poluída reduz a saúde geral do ecossistema.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Elementally © 2026 - Aprenda sobre os ciclos naturais através do jogo!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
